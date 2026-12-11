@@ -4,7 +4,7 @@
 > - **Protected delivery:** the PDF is served only through WooCommerce, and a full purchase was tested end to end without charging anyone.
 > - **File and price changes:** the product file and price were replaced without breaking existing downloads.
 > - **Legal compliance at checkout:** a mandatory terms checkbox for every payment method, opt-in email marketing, and analytics loaded only after cookie consent.
-> - **Security incidents:** a public script that exposed an AI API key, internal files served from the web root, and a database whose row-level security did not protect personal data.
+> - **Security incidents:** a public script that exposed an AI API key, internal files served from the web root, and an app database whose row-level security did not protect user data.
 >
 > Every change to the live server followed the same protocol: written approval, backup with checksums, single exact replacement, hash check before writing, atomic swap, cache purge, verification without a session, and a documented rollback. Real sales, order numbers, IDs and infrastructure details are left out on purpose.
 
@@ -33,7 +33,7 @@ La tienda funcionaba, pero nadie había comprobado de punta a punta qué recibí
 - No había casilla de términos en el pago. Además, el botón de pago exprés de PayPal permitía comprar sin pasar por ella.
 - Google Analytics se cargaba sin pedir consentimiento.
 - El formulario de recursos gratuitos obligaba a aceptar el correo de marketing para recibir el recurso.
-- Una auditoría de seguridad encontró tres problemas graves: un script público con una clave de API, archivos internos servidos desde la web y una base de datos con datos personales legibles por cualquiera.
+- Una auditoría de seguridad encontró tres problemas graves: un script público con una clave de API, archivos internos servidos desde la web y una base de datos de la app con datos de usuarios legibles por cualquiera.
 
 ## Lo que se hizo
 
@@ -127,7 +127,7 @@ La conclusión fue que el embudo «herramienta gratis → correo → libro» tod
 
 | Hallazgo | Gravedad | Contención |
 | --- | --- | --- |
-| Un script público reenviaba texto a una API de IA con la clave escrita en el código, sin autenticación y aceptando peticiones de cualquier origen | Crítico | Script y carpeta retirados de la web (respaldados, no borrados), y quitada la regla del servidor que los exponía, y la clave se eliminó (revocada) el mismo día |
+| Un script público reenviaba texto a una API de IA con la clave escrita en el código, sin autenticación y aceptando peticiones de cualquier origen | Crítico | Script y carpeta retirados de la web (respaldados, no borrados), regla del servidor que los exponía quitada y clave revocada el mismo día |
 | Archivos internos servidos desde la raíz web: notas de trabajo, registros de errores y respaldos | Importante | Retirados de la web y bloqueo de `.md`, `.log` y `.bak*` en el servidor |
 | Editor de archivos del panel de WordPress activo | Importante | Desactivado por configuración, con permisos más estrictos en el archivo de configuración |
 | La base de datos de la app dejaba que cualquiera con la clave pública leyera 4 de sus 5 tablas, con datos de usuarios de la app | Crítico | Acceso anónimo cerrado por SQL, app reemplazada por un aviso y comprobación desde fuera |
