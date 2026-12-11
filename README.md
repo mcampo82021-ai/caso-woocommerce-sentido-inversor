@@ -127,10 +127,10 @@ La conclusión fue que el embudo «herramienta gratis → correo → libro» tod
 
 | Hallazgo | Gravedad | Contención |
 | --- | --- | --- |
-| Un script público reenviaba texto a una API de IA con la clave escrita en el código, sin autenticación y aceptando peticiones de cualquier origen | Crítico | Script y carpeta retirados de la web (respaldados, no borrados), y quitada la regla del servidor que los exponía |
+| Un script público reenviaba texto a una API de IA con la clave escrita en el código, sin autenticación y aceptando peticiones de cualquier origen | Crítico | Script y carpeta retirados de la web (respaldados, no borrados), y quitada la regla del servidor que los exponía, y la clave se eliminó (revocada) el mismo día |
 | Archivos internos servidos desde la raíz web: notas de trabajo, registros de errores y respaldos | Importante | Retirados de la web y bloqueo de `.md`, `.log` y `.bak*` en el servidor |
 | Editor de archivos del panel de WordPress activo | Importante | Desactivado por configuración, con permisos más estrictos en el archivo de configuración |
-| La base de datos de la app dejaba que cualquiera con la clave pública leyera 4 de sus 5 tablas, entre ellas nombres y correos | Crítico | Acceso anónimo cerrado por SQL, app reemplazada por un aviso y comprobación desde fuera |
+| La base de datos de la app dejaba que cualquiera con la clave pública leyera 4 de sus 5 tablas, con datos de usuarios de la app | Crítico | Acceso anónimo cerrado por SQL, app reemplazada por un aviso y comprobación desde fuera |
 
 La comprobación de la base de datos **no leyó ningún dato personal**. Se pidió solo el conteo de filas visibles (`limit=0` con `Prefer: count=exact`). Después del cierre, las 4 tablas responden «permiso denegado», y una inserción anónima de prueba, con un valor claramente falso, fue rechazada.
 
