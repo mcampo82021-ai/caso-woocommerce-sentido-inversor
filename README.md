@@ -22,7 +22,7 @@
 | Analítica | Google Analytics 4 |
 | App educativa | Página aparte con base de datos en Supabase |
 
-**Cómo se trabajó:** la autora decide y aprueba; un agente de IA (Claude Code) diagnostica, prepara y ejecuta los cambios en el servidor por SSH y WP-CLI. El caso de IA está en el repositorio [caso-ia-agentes]([URL]).
+**Cómo se trabajó:** la autora decide y aprueba; un agente de IA (Claude Code) diagnostica, prepara y ejecuta los cambios en el servidor por SSH y WP-CLI. El caso de IA está en el repositorio [caso-ia-agentes](https://github.com/mcampo82021-ai/caso-ia-agentes).
 
 ## El problema
 
@@ -136,7 +136,7 @@ La comprobación de la base de datos **no leyó ningún dato personal**. Se pidi
 
 ## El protocolo de despliegue
 
-Cada cambio en el servidor siguió los mismos pasos. Al final se convirtieron en una habilidad reutilizable del agente, que se cuenta en [caso-ia-agentes]([URL]).
+Cada cambio en el servidor siguió los mismos pasos. Al final se convirtieron en una habilidad reutilizable del agente, que se cuenta en [caso-ia-agentes](https://github.com/mcampo82021-ai/caso-ia-agentes).
 
 ```mermaid
 sequenceDiagram
